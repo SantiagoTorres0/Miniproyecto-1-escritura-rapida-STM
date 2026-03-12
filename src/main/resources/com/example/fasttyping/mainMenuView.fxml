@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.fasttyping.controller.MainMenuController"
+           prefHeight="500.0" prefWidth="700.0"
+           stylesheets="@style.css">
+
+    <VBox alignment="CENTER" spacing="0">
+
+        <VBox alignment="CENTER" spacing="4" styleClass="menu-header">
+            <Label text="FAST TYPING" styleClass="title-accent"/>
+            <Label text="a hacking story" styleClass="subtitle-label"/>
+        </VBox>
+
+        <Region styleClass="divider"/>
+
+        <VBox alignment="CENTER" spacing="14" styleClass="menu-card">
+            <Label text="SELECT MODE" styleClass="instruction-label"/>
+            <Button text="Story Mode"   onAction="#startStoryMode"  styleClass="menu-btn"   prefWidth="260"/>
+            <Button text="Endless Mode" onAction="#startEndlessMode" styleClass="menu-btn"   prefWidth="260"/>
+            <Button text="Exit"         onAction="#exitGame"         styleClass="danger-btn" prefWidth="260"/>
+        </VBox>
+
+    </VBox>
+
+</StackPane>

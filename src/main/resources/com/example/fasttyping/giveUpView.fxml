@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.fasttyping.controller.GiveUpController"
+           prefHeight="500.0" prefWidth="700.0"
+           stylesheets="@style.css">
+
+    <VBox alignment="CENTER" spacing="32" styleClass="result-card">
+
+        <Label text="🏳️" styleClass="result-icon"/>
+
+        <VBox alignment="CENTER" spacing="6">
+            <Label text="YOU GAVE UP" styleClass="result-title-bad"/>
+            <Label text="here's how far you got" styleClass="subtitle-label"/>
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="8" styleClass="score-box">
+            <Label text="FINAL SCORE" styleClass="instruction-label"/>
+            <Label fx:id="scoreLabel" text="0" styleClass="score-big"/>
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="12">
+            <Button text="Play Again" onAction="#retry"     styleClass="menu-btn"  prefWidth="240"/>
+            <Button text="Main Menu"  onAction="#goToMenu"  styleClass="ghost-btn" prefWidth="240"/>
+        </VBox>
+
+    </VBox>
+
+</StackPane>

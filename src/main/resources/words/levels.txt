@@ -1,0 +1,4 @@
+phishing,manipulation,fakenews,password,malware,email,malicious,virus,software,source
+injection, database, query, parameter, input, sanitization, vulnerability, payload, encoding, authentication
+keyboard,computer,screen,linux,vpn,location,continent,onion,torrent,system
+bypass, brute-force, decrypt, fingerprint, gateway, hash, intercept, keylogger, log, penetration

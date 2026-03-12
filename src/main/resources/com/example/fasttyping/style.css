@@ -1,0 +1,256 @@
+/* ===== ROOT ===== */
+.root {
+    -fx-background-color: #080C14;
+    -fx-font-family: "Consolas";
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+    -fx-background-color: #0A0F1E;
+    -fx-border-color: transparent transparent #1E2D45 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14 28 14 28;
+}
+
+/* ===== MAIN CARD ===== */
+.main-card {
+    -fx-background-color: #0D1424;
+    -fx-background-radius: 0;
+    -fx-padding: 48 60 48 60;
+}
+
+/* ===== MENU HEADER ===== */
+.menu-header {
+    -fx-padding: 80 0 32 0;
+}
+
+.title-accent {
+    -fx-text-fill: #22D3EE;
+    -fx-font-size: 52px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas";
+    -fx-effect: dropshadow(gaussian, #22D3EE55, 28, 0, 0, 0);
+}
+
+.title-main {
+    -fx-text-fill: #F1F5F9;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas";
+}
+
+.subtitle-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-font-family: "Consolas";
+}
+
+.instruction-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 11px;
+    -fx-font-family: "Consolas";
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+    -fx-background-color: #1E2D45;
+    -fx-pref-height: 1px;
+    -fx-max-height: 1px;
+    -fx-margin: 0 60 0 60;
+}
+
+/* ===== MENU CARD ===== */
+.menu-card {
+    -fx-padding: 40 0 80 0;
+}
+
+/* ===== RESULT CARD ===== */
+.result-card {
+    -fx-padding: 50 80 50 80;
+}
+
+.result-icon {
+    -fx-font-size: 60px;
+}
+
+.result-title-bad {
+    -fx-text-fill: #F87171;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas";
+    -fx-effect: dropshadow(gaussian, #F8717155, 20, 0, 0, 0);
+}
+
+.result-title-good {
+    -fx-text-fill: #22D3EE;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas";
+    -fx-effect: dropshadow(gaussian, #22D3EE55, 20, 0, 0, 0);
+}
+
+/* ===== SCORE BOX ===== */
+.score-box {
+    -fx-background-color: #111827;
+    -fx-background-radius: 14px;
+    -fx-border-color: #1E2D45;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-padding: 20 48 20 48;
+}
+
+.score-big {
+    -fx-text-fill: #22D3EE;
+    -fx-font-size: 64px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas";
+    -fx-effect: dropshadow(gaussian, #22D3EE55, 20, 0, 0, 0);
+}
+
+/* ===== STAT LABELS ===== */
+.stat-label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 13px;
+    -fx-font-family: "Consolas";
+}
+
+.lives-label {
+    -fx-text-fill: #F87171;
+    -fx-font-size: 15px;
+    -fx-letter-spacing: 4px;
+}
+
+/* ===== TIMER ===== */
+.timer-label {
+    -fx-text-fill: #FACC15;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas";
+    -fx-effect: dropshadow(gaussian, #FACC1555, 12, 0, 0, 0);
+}
+
+/* ===== WORD DISPLAY ===== */
+.word-display {
+    -fx-text-fill: #22D3EE;
+    -fx-font-size: 52px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas";
+    -fx-effect: dropshadow(gaussian, #22D3EE44, 20, 0, 0, 0);
+}
+
+/* ===== INPUT ===== */
+.word-input {
+    -fx-background-color: #111827;
+    -fx-text-fill: #F1F5F9;
+    -fx-font-size: 18px;
+    -fx-font-family: "Consolas";
+    -fx-background-radius: 10px;
+    -fx-border-color: #1E2D45;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 12 16 12 16;
+    -fx-prompt-text-fill: #334155;
+}
+
+.word-input:focused {
+    -fx-border-color: #22D3EE;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, #22D3EE33, 12, 0, 0, 0);
+}
+
+/* ===== BUTTONS ===== */
+.menu-btn {
+    -fx-background-color: #22D3EE;
+    -fx-text-fill: #080C14;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas";
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+    -fx-padding: 13 0 13 0;
+}
+
+.menu-btn:hover {
+    -fx-background-color: #67E8F9;
+    -fx-effect: dropshadow(gaussian, #22D3EE55, 16, 0, 0, 0);
+}
+
+.menu-btn:pressed {
+    -fx-background-color: #0EA5E9;
+}
+
+.ghost-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #475569;
+    -fx-font-size: 14px;
+    -fx-font-family: "Consolas";
+    -fx-border-color: #1E2D45;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+    -fx-padding: 13 0 13 0;
+}
+
+.ghost-btn:hover {
+    -fx-text-fill: #94A3B8;
+    -fx-border-color: #334155;
+}
+
+.danger-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F87171;
+    -fx-font-size: 14px;
+    -fx-font-family: "Consolas";
+    -fx-border-color: #F8717144;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+    -fx-padding: 13 0 13 0;
+}
+
+.danger-btn:hover {
+    -fx-background-color: #F8717111;
+    -fx-border-color: #F87171;
+    -fx-effect: dropshadow(gaussian, #F8717133, 12, 0, 0, 0);
+}
+
+.submit-btn {
+    -fx-background-color: #22D3EE;
+    -fx-text-fill: #080C14;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+    -fx-padding: 10 20 10 20;
+    -fx-min-width: 52px;
+    -fx-min-height: 48px;
+}
+
+.submit-btn:hover {
+    -fx-background-color: #67E8F9;
+    -fx-effect: dropshadow(gaussian, #22D3EE66, 16, 0, 0, 0);
+}
+
+.submit-btn:pressed {
+    -fx-background-color: #0EA5E9;
+}
+
+/* ===== STORY SCENE ===== */
+.story-hint {
+    -fx-background-color: #F1F5F900;
+    -fx-padding: 12 0 12 0;
+}
+
+.story-hint-label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 12px;
+    -fx-font-family: "Consolas";
+}
+
+/* ===== ERROR FLASH ===== */
+.error-flash {
+    -fx-background-color: #3D0000;
+    -fx-effect: dropshadow(gaussian, #FF000099, 80, 0.8, 0, 0);
+}
