@@ -2,7 +2,7 @@ package com.example.fasttyping.controller;
 
 import com.example.fasttyping.model.WordLoader;
 import com.example.fasttyping.model.ProgressManager;
-
+import com.example.fasttyping.view.GameModeAdapter;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -10,42 +10,74 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import com.example.fasttyping.util.GameTimer;
 import java.util.List;
-import com.example.fasttyping.util.SceneManager;
+import com.example.fasttyping.view.SceneManager;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 
-public class GameController {
+/**
+ * Controller for the Story Mode game screen.
+ * Manages word progression, lives, timer, level transitions,
+ * and visual feedback for the player.
+ *
+ * <p>Extends {@link GameModeAdapter} to implement the {@link com.example.fasttyping.view.IGameMode}
+ * interface through the Adapter pattern.</p>
+ *
+ * @author Santiago
+ * @version 1.0
+ * @see GameModeAdapter
+ */
+public class GameController extends GameModeAdapter {
 
-/**Conects the JvaFx to the gamecontroller throgth the id of each element */
+    /** Label that displays the word the player must type. */
     @FXML private Label wordToWrite;
+
+    /** Label that displays the remaining time for the current level. */
     @FXML private Label timer;
+
+    /** Label that displays the current level number. */
     @FXML private Label currentLevel;
+
+    /** Label that displays the remaining lives. */
     @FXML private Label lifesRemaining;
+
+    /** Text field where the player types words. */
     @FXML private TextField wordLabel;
 
-    /** Game varaibles */
+    /** Loads words from file for both story and endless modes. */
     private WordLoader wordLoader;
+
+    /** Manages and persists player level progress. */
     private ProgressManager progressManager;
 
+    /** List of words for the current level. */
     private List<String> currentWords;
 
+    /** Index of the current word being displayed. */
     private int currentWordIndex;
+
+    /** Current level number (0-based). */
     private int level;
+
+    /** Number of lives remaining. */
     private int lives;
 
+    /** Timer that counts down each level. */
     private GameTimer timerLogic;
-/** runs when openning the wondow*/
+
+    /**
+     * Initializes the game when the FXML is loaded.
+     * Sets up the word loader, progress manager, starting level,
+     * lives, and ENTER key listener.
+     */
+    @Override
     @FXML
     public void initialize() {
-
         wordLoader      = new WordLoader();
         progressManager = new ProgressManager();
-
         level = 0;
         lives = 3;
 
-        /** listens to ENTER key*/
         wordLabel.setOnKeyPressed((KeyEvent event) -> {
             if (event.getCode() == KeyCode.ENTER) {
                 checkWord();
@@ -55,57 +87,61 @@ public class GameController {
         startLevel(level);
     }
 
-/** loads words for the level and starts*/
-private void startLevel(int level) {
+    /**
+     * Loads the words for the given level, resets the word index,
+     * updates the UI labels, starts the countdown timer, and shows the first word.
+     *
+     * @param level the level index to start (0-based)
+     */
+    private void startLevel(int level) {
+        currentWords     = wordLoader.getLevelWords(level);
+        currentWordIndex = 0;
 
-    currentWords     = wordLoader.getLevelWords(level);
-    currentWordIndex = 0;
+        currentLevel.setText("Level: " + (level + 1));
+        lifesRemaining.setText("Lives: " + lives);
 
-    currentLevel.setText("Level: " + (level + 1));
-    lifesRemaining.setText("Lives: " + lives);
+        if (timerLogic != null) {
+            timerLogic.stop();
+        }
 
-    /** stops previous timer if it exists */
-    if (timerLogic != null) {
-        timerLogic.stop();
+        timerLogic = new GameTimer(
+                60,
+                () -> timer.setText("" + timerLogic.getTimeRemaining()),
+                () -> gameOver()
+        );
+
+        timerLogic.start();
+        showNextWord();
     }
 
-    /** timer for the entire level */
-    timerLogic = new GameTimer(
-
-            60, /** level time */
-
-            /** updates timer label */
-            () -> timer.setText("" + timerLogic.getTimeRemaining()),
-
-            /** when time reaches zero */
-            () -> gameOver()
-    );
-
-    timerLogic.start();
-
-    showNextWord();
-}
-
-/** Tests if there are aby words left to show to thew player, if there are, it shows it. if not, the level is done*/
-private void showNextWord() {
-
-    if (currentWordIndex < currentWords.size()) {
-        wordToWrite.setText(currentWords.get(currentWordIndex));
-    } else {
-        levelCompleted();
+    /**
+     * Displays the next word in the current level.
+     * If all words have been typed, triggers level completion.
+     */
+    @Override
+    public void showNextWord() {
+        if (currentWordIndex < currentWords.size()) {
+            wordToWrite.setText(currentWords.get(currentWordIndex));
+        } else {
+            levelCompleted();
+        }
     }
-}
 
-/** checks if the tiped word is correct or calls gameover() whenever lives are equal 0*/
+    /**
+     * Validates the word typed by the player against the target word.
+     * On correct input: triggers a green flash and advances to the next word.
+     * On incorrect input: decrements lives, triggers a red flash,
+     * and calls {@link #gameOver()} if lives reach zero.
+     */
+    @Override
     @FXML
-    private void checkWord() {
-
+    public void checkWord() {
         String typed  = wordLabel.getText().trim();
         String target = currentWords.get(currentWordIndex);
 
         if (typed.equals(target)) {
             triggerCorrectFlash();
-        }else {
+        } else {
             lives--;
             lifesRemaining.setText("Lives: " + lives);
             triggerErrorFlash();
@@ -117,49 +153,56 @@ private void showNextWord() {
         }
 
         wordLabel.clear();
-        wordLabel.requestFocus();/** it keeps the focus on the word label*/
+        wordLabel.requestFocus();
     }
 
-/** calls the method levelcompleted from progress manager, adds one to the variable level and starts the next level*/
-private void levelCompleted() {
+    /**
+     * Called when the player completes all words in a level.
+     * Saves progress and advances to the next level.
+     * If all levels are completed, triggers victory.
+     */
+    private void levelCompleted() {
+        progressManager.completeLevel(level);
+        level++;
 
-    progressManager.completeLevel(level);
-
-    level++;
-
-    if (level >= wordLoader.getLevelCount()) {
-
-        victory();
-
-    } else {
-
-        startLevel(level);
-
+        if (level >= wordLoader.getLevelCount()) {
+            victory();
+        } else {
+            startLevel(level);
+        }
     }
 
-}
+    /**
+     * Handles game over state.
+     * Stops the timer and navigates to the Game Over screen,
+     * passing the level reached.
+     */
+    @Override
+    public void gameOver() {
+        if (timerLogic != null) timerLogic.stop();
 
-   /** calls game over whenever the playerś lives countdown to 0*/
-   private void gameOver() {
+        GameOverController c = SceneManager.switchScene("gameOverView.fxml");
+        if (c != null) {
+            c.setLevel(level);
+        }
+    }
 
-       if (timerLogic != null) {
-           timerLogic.stop();
-       }
-
-       SceneManager.switchScene("gameOverView.fxml");
-
-   }
+    /**
+     * Handles victory state.
+     * Stops the timer and navigates to the Victory screen.
+     */
     private void victory() {
-
         if (timerLogic != null) {
             timerLogic.stop();
         }
-
         SceneManager.switchScene("victoryView.fxml");
-
     }
-    private void triggerErrorFlash() {
 
+    /**
+     * Displays a red flash overlay on the screen to indicate an incorrect word.
+     * The flash fades out over 350 milliseconds.
+     */
+    private void triggerErrorFlash() {
         javafx.scene.shape.Rectangle flash = new javafx.scene.shape.Rectangle();
         flash.setFill(javafx.scene.paint.Color.RED);
         flash.setOpacity(0.35);
@@ -168,7 +211,7 @@ private void levelCompleted() {
         flash.setWidth(scene.getWidth());
         flash.setHeight(scene.getHeight());
 
-        StackPane root = (StackPane) scene.getRoot(); // ← StackPane, no VBox
+        StackPane root = (StackPane) scene.getRoot();
         root.getChildren().add(flash);
 
         javafx.animation.FadeTransition ft = new javafx.animation.FadeTransition(
@@ -179,8 +222,12 @@ private void levelCompleted() {
         ft.setOnFinished(e -> root.getChildren().remove(flash));
         ft.play();
     }
-    private void triggerCorrectFlash() {
 
+    /**
+     * Displays a green flash overlay on the screen to indicate a correct word.
+     * The flash fades out over 350 milliseconds, then advances to the next word.
+     */
+    private void triggerCorrectFlash() {
         javafx.scene.shape.Rectangle flash = new javafx.scene.shape.Rectangle();
         flash.setFill(javafx.scene.paint.Color.GREEN);
         flash.setOpacity(0.35);
@@ -189,7 +236,7 @@ private void levelCompleted() {
         flash.setWidth(scene.getWidth());
         flash.setHeight(scene.getHeight());
 
-        StackPane root = (StackPane) scene.getRoot(); // ← StackPane, no VBox
+        StackPane root = (StackPane) scene.getRoot();
         root.getChildren().add(flash);
 
         javafx.animation.FadeTransition ft = new javafx.animation.FadeTransition(
@@ -202,5 +249,4 @@ private void levelCompleted() {
         currentWordIndex++;
         showNextWord();
     }
-
 }

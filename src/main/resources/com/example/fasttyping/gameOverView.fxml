@@ -16,6 +16,10 @@
         <VBox alignment="CENTER" spacing="6">
             <Label text="GAME OVER" styleClass="result-title-bad"/>
             <Label text="they caught you" styleClass="subtitle-label"/>
+            <VBox alignment="CENTER" spacing="8" styleClass="score-box">
+                <Label text="YOU REACHED" styleClass="instruction-label"/>
+                <Label fx:id="levelReached" text="0" styleClass="score-big"/>
+            </VBox>
         </VBox>
 
         <VBox alignment="CENTER" spacing="12">

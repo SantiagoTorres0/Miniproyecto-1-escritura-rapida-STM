@@ -4,24 +4,45 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
 
+/**
+ * A countdown timer built on top of JavaFX's {@link Timeline}.
+ * Counts down from a given number of seconds, executing a callback
+ * each second and another when the time reaches zero.
+ *
+ * <p>Used in both {@code GameController} (level timer) and
+ * {@code EndlessController} (per-word timer).</p>
+ *
+ * @author Santiago
+ * @version 1.0
+ */
 public class GameTimer {
 
-    private Timeline timeline; /** timer animation*/
-    private int timeRemaining; /** time remaining to 0, counts from X to 0*/
+    /** JavaFX animation timeline that drives the countdown. */
+    private Timeline timeline;
 
-    private Runnable onTimeUp; /** keeps an action to be used after the time is over*/
-    private Runnable onTick; /** executes each second is used to refresh the timer label*/
+    /** Remaining seconds in the countdown. */
+    private int timeRemaining;
 
-/** constructor method */
-    public GameTimer(int seconds, Runnable onTick, Runnable onTimeUp) { /** the contrucotr recives how many seconds does the timer has, what to do each second and waht to do when the remiaining times equals 0*/
+    /** Action executed when the countdown reaches zero. */
+    private Runnable onTimeUp;
 
-        this.timeRemaining = seconds; /** asignates the vaiable seconds to the reciebed timeremaingn*/
+    /** Action executed every second while counting down. */
+    private Runnable onTick;
+
+    /**
+     * Constructs a GameTimer with the specified duration and callbacks.
+     *
+     * @param seconds   the number of seconds to count down from
+     * @param onTick    called every second — used to update the timer label in the UI
+     * @param onTimeUp  called when the countdown reaches zero
+     */
+    public GameTimer(int seconds, Runnable onTick, Runnable onTimeUp) {
+        this.timeRemaining = seconds;
         this.onTick = onTick;
         this.onTimeUp = onTimeUp;
 
-        timeline = new Timeline( /** this method on each keyframe executes a list of events, first, to the time remaining subsrracts one, then, as ontick gets going, on thick will continue to execute, finally when times comes to 0, it stops */
+        timeline = new Timeline(
                 new KeyFrame(Duration.seconds(1), event -> {
-
                     timeRemaining--;
 
                     if (onTick != null) {
@@ -30,29 +51,36 @@ public class GameTimer {
 
                     if (timeRemaining <= 0) {
                         stop();
-
                         if (onTimeUp != null) {
                             onTimeUp.run();
                         }
                     }
-
                 })
         );
 
         timeline.setCycleCount(Timeline.INDEFINITE);
     }
 
-/** on start, plays the timeline*/
+    /**
+     * Starts the countdown timer.
+     */
     public void start() {
         timeline.play();
     }
 
-   /** when stopping the game, the timer stops*/
+    /**
+     * Stops the countdown timer.
+     * Can be called at any point to halt the countdown.
+     */
     public void stop() {
         timeline.stop();
     }
 
-/** just a getter for the remaining time*/
+    /**
+     * Returns the number of seconds remaining in the countdown.
+     *
+     * @return remaining seconds
+     */
     public int getTimeRemaining() {
         return timeRemaining;
     }

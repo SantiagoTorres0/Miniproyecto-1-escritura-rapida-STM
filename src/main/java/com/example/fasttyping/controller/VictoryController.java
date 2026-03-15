@@ -1,25 +1,31 @@
 package com.example.fasttyping.controller;
 
-import com.example.fasttyping.util.SceneManager;
+import com.example.fasttyping.view.SceneManager;
 import javafx.fxml.FXML;
 
-/** controls the victory screen */
+/**
+ * Controller for the Victory screen in Story Mode.
+ * Displayed when the player completes all levels.
+ * Provides options to play again or return to the main menu.
+ *
+ * @author Santiago
+ * @version 1.0
+ */
 public class VictoryController {
 
-    /** restarts the game */
+    /**
+     * Restarts Story Mode from the beginning.
+     */
     @FXML
     private void playAgain() {
-
         SceneManager.switchScene("playView.fxml");
-
     }
 
-    /** returns to main menu */
+    /**
+     * Returns to the main menu.
+     */
     @FXML
     private void backToMenu() {
-
         SceneManager.switchScene("mainMenuView.fxml");
-
     }
-
 }

@@ -41,13 +41,13 @@
 
 .subtitle-label {
     -fx-text-fill: #334155;
-    -fx-font-size: 13px;
+    -fx-font-size: 30px;
     -fx-font-family: "Consolas";
 }
 
 .instruction-label {
     -fx-text-fill: #334155;
-    -fx-font-size: 11px;
+    -fx-font-size: 20px;
     -fx-font-family: "Consolas";
 }
 
